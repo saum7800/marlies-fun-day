@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Final Marlies Fun Day</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Welcome Modal -->
+    <div id="welcomeModal" class="modal active">
+        <div class="modal-content welcome-modal">
+            <h1>Welcome to One Final Marlies Fun Day</h1>
+            <button id="closeWelcome" class="btn-primary">Let's Begin!</button>
+        </div>
+    </div>
+
+    <!-- Main Game Container -->
+    <div id="gameContainer" class="game-container">
+        <!-- Password Display -->
+        <div class="password-display">
+            <div id="passwordProgress" class="password-text">
+                _ _ _ _ _ _ _ _ + _ _
+            </div>
+        </div>
+
+        <!-- Crossword Image on Main Page -->
+        <div id="crosswordImage" class="crossword-on-page">
+            <img src="assets/crossword.png" alt="Crossword Puzzle">
+        </div>
+
+        <!-- Connected Lines (Draggable/Movable) -->
+        <div id="connectedLines" class="connected-lines">
+            <img src="assets/connected_lines.png" alt="Connected Lines" draggable="false">
+        </div>
+
+        <!-- Clickable Circle 1 - Painting/Crossword -->
+        <div id="circle1" class="clickable-circle" style="left: 43%; top: 95%;">
+            <div class="pulse-ring"></div>
+            <div class="circle-dot"></div>
+        </div>
+
+        <!-- Clickable Circle 2 - Possum/Math (initially hidden) -->
+        <div id="circle2" class="clickable-circle hidden" style="left: 80%; top: 60%;">
+            <div class="pulse-ring"></div>
+            <div class="circle-dot"></div>
+        </div>
+    </div>
+
+    <!-- Crossword Puzzle Modal -->
+    <div id="crosswordModal" class="modal">
+        <div class="modal-content puzzle-modal">
+            <button class="close-btn">&times;</button>
+            <div class="puzzle-container">
+                <p class="puzzle-intro">
+                    Today's fun day starts by remembering about a previous fun day.
+                    <a href="https://crosswordlabs.com/view/marlies-22" target="_blank" class="link-primary">Click Here</a>
+                </p>
+
+                <div class="password-entry">
+                    <label for="crosswordPassword">Password:</label>
+                    <input type="text" id="crosswordPassword" class="password-input" maxlength="6" placeholder="_ _ _ _ _ _">
+                    <button id="submitCrossword" class="btn-primary">Submit</button>
+                    <div id="crosswordError" class="error-message"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Math Puzzle Modal -->
+    <div id="mathModal" class="modal">
+        <div class="modal-content puzzle-modal">
+            <button class="close-btn">&times;</button>
+            <div class="puzzle-container">
+                <div class="math-equations">
+                    <div class="equation">3🪿 + 2🐈 - 🦖 + 🛺 = 34</div>
+                    <div class="equation">(🛺 - 🦖)² + (🐈 - 🪿)² = 52</div>
+                    <div class="equation determinant-equation">
+                        <span>det</span>
+                        <div class="matrix">
+                            <span class="bracket left">|</span>
+                            <div class="matrix-content">
+                                <div class="matrix-row">
+                                    <span>🐈</span>
+                                    <span>🪿</span>
+                                </div>
+                                <div class="matrix-row">
+                                    <span>🛺</span>
+                                    <span>🦖</span>
+                                </div>
+                            </div>
+                            <span class="bracket right">|</span>
+                        </div>
+                        <span>= -12</span>
+                    </div>
+                    <div class="equation">🦖 + 🛺 + 🐈 + 🪿 = 24</div>
+                </div>
+
+                <div class="hints">
+                    <button class="hint-toggle">Show Hints</button>
+                    <div class="hint-content">
+                        <p><strong>Hint 1:</strong> Each emoji is a number from 1 to 9. How many permutations does that leave us? Must you do it by hand?</p>
+                        <p><strong>Hint 2:</strong> The order of the password is present in the room.</p>
+                    </div>
+                </div>
+
+                <div class="password-entry">
+                    <label for="mathPassword">Password:</label>
+                    <input type="text" id="mathPassword" class="password-input" maxlength="4" placeholder="_ _ _ _">
+                    <button id="submitMath" class="btn-primary">Submit</button>
+                    <div id="mathError" class="error-message"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Congratulations Modal -->
+    <div id="congratsModal" class="modal">
+        <div class="modal-content congrats-modal">
+            <h1>🎉 Congratulations! 🎉</h1>
+            <p class="congrats-text">You have found your complete password:</p>
+            <div class="final-password">849VRM3G+XQ</div>
+            <p class="final-message">
+                While you are someone who always knows where they exactly are,
+                the password will lead you to where you should be. But how? 🤔
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

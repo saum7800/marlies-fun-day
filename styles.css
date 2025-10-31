@@ -1,0 +1,485 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Game Container with Room Background */
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    background-image: url('assets/room.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+/* Password Display */
+.password-display {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+.password-text {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #2c3e50;
+    font-family: 'Courier New', monospace;
+}
+
+/* Crossword Image on Main Page */
+.crossword-on-page {
+    position: absolute;
+    top: 15%;
+    left: 5%;
+    z-index: 5;
+    width: 25vw; /* Responsive sizing - 25% of viewport width */
+}
+
+.crossword-on-page img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Connected Lines - Draggable/Movable */
+.connected-lines {
+    position: absolute;
+    top: 5%;
+    left: 40%;
+    cursor: move;
+    z-index: 100;
+    user-select: none;
+    width: 17vw; /* Responsive sizing - smaller to match proportion */
+}
+
+.connected-lines img {
+    width: 100%;
+    height: auto;
+    display: block;
+    pointer-events: none;
+}
+
+/* Clickable Circles */
+.clickable-circle {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 20;
+}
+
+.clickable-circle.hidden {
+    display: none;
+}
+
+.circle-dot {
+    width: 30px;
+    height: 30px;
+    background: #e74c3c;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 10px rgba(231, 76, 60, 0.8);
+}
+
+.pulse-ring {
+    border: 3px solid #e74c3c;
+    border-radius: 50%;
+    height: 50px;
+    width: 50px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulsate 2s ease-out infinite;
+    opacity: 0;
+}
+
+@keyframes pulsate {
+    0% {
+        transform: translate(-50%, -50%) scale(0.6);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.clickable-circle:hover .circle-dot {
+    background: #c0392b;
+    transform: scale(1.1);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 90%;
+    max-height: 90%;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    position: relative;
+    animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Welcome Modal */
+.welcome-modal {
+    text-align: center;
+    color: white;
+}
+
+.welcome-modal h1 {
+    font-size: 48px;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Puzzle Modal */
+.puzzle-modal {
+    background: white;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #666;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #e74c3c;
+}
+
+.puzzle-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.puzzle-intro {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    text-align: center;
+}
+
+.link-primary {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 2px;
+}
+
+.link-primary:hover {
+    color: #2980b9;
+    border-bottom-color: #2980b9;
+}
+
+
+/* Math Equations */
+.math-equations {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.equation {
+    font-size: 22px;
+    margin: 15px 0;
+    padding: 15px;
+    background: white;
+    border-left: 4px solid #3498db;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+}
+
+/* Determinant Matrix Styling */
+.determinant-equation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.matrix {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    margin: 0 5px;
+}
+
+.matrix-content {
+    display: flex;
+    flex-direction: column;
+    padding: 5px 15px;
+}
+
+.matrix-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    padding: 5px 0;
+}
+
+.matrix-row span {
+    display: inline-block;
+    min-width: 30px;
+    text-align: center;
+}
+
+.bracket {
+    font-size: 48px;
+    font-weight: 100;
+    line-height: 0.8;
+    color: #2c3e50;
+}
+
+/* Hints */
+.hints {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.hint-toggle {
+    background: #95a5a6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.hint-toggle:hover {
+    background: #7f8c8d;
+}
+
+.hint-content {
+    display: none;
+    margin-top: 15px;
+    padding: 20px;
+    background: #fff3cd;
+    border-radius: 5px;
+    text-align: left;
+}
+
+.hint-content.visible {
+    display: block;
+}
+
+.hint-content p {
+    margin: 10px 0;
+    color: #856404;
+}
+
+/* Password Entry */
+.password-entry {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.password-entry label {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.password-input {
+    font-size: 24px;
+    padding: 12px 20px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+    letter-spacing: 8px;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    max-width: 300px;
+    margin: 0 10px;
+}
+
+.password-input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 10px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.error-message {
+    color: #e74c3c;
+    margin-top: 10px;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+/* Congratulations Modal */
+.congrats-modal {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    text-align: center;
+    max-width: 600px;
+}
+
+.congrats-modal h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.congrats-text {
+    font-size: 20px;
+    margin: 20px 0;
+}
+
+.final-password {
+    font-size: 36px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    background: white;
+    color: #2c3e50;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    letter-spacing: 4px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.final-message {
+    font-size: 18px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .password-text {
+        font-size: 16px;
+        letter-spacing: 2px;
+    }
+
+    .crossword-on-page {
+        width: 35vw; /* Slightly larger on mobile */
+        min-width: 150px;
+        max-width: 300px;
+    }
+
+    .connected-lines {
+        width: 24vw; /* Proportionally smaller */
+        min-width: 100px;
+        max-width: 250px;
+    }
+
+    .modal-content {
+        padding: 20px;
+        max-width: 95%;
+    }
+
+    .welcome-modal h1 {
+        font-size: 32px;
+    }
+
+    .equation {
+        font-size: 18px;
+    }
+
+    .final-password {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .password-text {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .crossword-on-page {
+        width: 45vw;
+        min-width: 120px;
+        top: 20%;
+    }
+
+    .connected-lines {
+        width: 32vw; /* Proportionally smaller */
+        min-width: 80px;
+        top: 20%;
+    }
+
+    .welcome-modal h1 {
+        font-size: 24px;
+    }
+}
